@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>末日突围 · LAST ROAD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070e11;color:#fff;font-family:"PingFang SC","Microsoft YaHei",sans-serif;user-select:none;overflow:hidden}
+main{position:absolute;inset:0;margin:auto;width:min(100vw,177.7778vh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:#071618 url(assets/cover.png) center/cover}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;display:flex;align-items:center;justify-content:center;transition:filter .13s,translate .13s}
+button:hover{filter:brightness(1.18);translate:0 -2px}
+button:active{translate:0 2px}
+button:focus-visible{outline:3px solid white;outline-offset:2px}
+[hidden]{display:none!important}
+nav{position:absolute;right:3%;top:4.5%;display:flex;gap:.85cqw}
+nav button{background:#0c171ae8;border:1px solid #ffeec582;width:3.7cqw;height:3.7cqw;border-radius:.55cqw;box-shadow:0 3px 0 #0006}
+svg{width:1.9cqw;height:1.9cqw;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+#actions{position:absolute;left:8.4%;top:60%;width:26cqw;transform:skew(-9deg)}
+#go,#home{font-size:2.15cqw;letter-spacing:.24cqw;font-weight:1000;width:100%;height:5.55cqw;border-radius:.35cqw;background:linear-gradient(175deg,#ffcb47,#ff8a18 80%);color:#201a12;border:.15cqw solid #ffd777;box-shadow:0 .38cqw #ac4311,0 .7cqw 1.4cqw #0008;position:relative}
+#go:before,#go:after{content:"";position:absolute;width:2.4cqw;height:100%;background:repeating-linear-gradient(-65deg,transparent 0 .45cqw,#622f091c .45cqw .88cqw)}
+#go:before{left:0}#go:after{right:0}
+#go svg{margin-left:1cqw;stroke-width:3.6;width:2.2cqw;height:2.2cqw}
+#home{margin-top:1.5cqw;background:#19272e;border-color:#819395;color:white;box-shadow:none;height:4cqw;font-size:1.5cqw}
+#actions.center{left:37%;top:54%}
+</style>
+<main>
+<canvas width="1440" height="810" aria-label="末日突围。左右方向键或 A D 移动，自动开火，击碎补给箱获得强化。"></canvas>
+<div id="actions"><button id="go" disabled><span>载入中</span><svg viewBox="0 0 24 24"><path d="M4 5l7 7-7 7m9-14 7 7-7 7"/></svg></button><button id="home" hidden>返回主菜单</button></div>
+<nav>
+<button id="pause" title="暂停 (Esc)" hidden><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
+<button id="sound" title="音效 (M)"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+<button id="full" title="全屏 (F)"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</nav>
+</main>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</html>
